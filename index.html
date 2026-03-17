@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Guardian – Autonomous Personal Safety</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Status Bar -->
+        <header>
+            <div class="status-indicator" id="statusIndicator">
+                <span class="pulse"></span>
+                <span id="statusText">System Idle</span>
+            </div>
+            <h1>AI Guardian</h1>
+        </header>
+
+        <!-- Main Screens Container -->
+        <main id="screenContainer">
+            <!-- Home Screen -->
+            <section id="homeScreen" class="screen active">
+                <div class="hero-icon">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <div class="action-buttons">
+                    <button id="activateBtn" class="primary-btn">
+                        <i class="fas fa-power-off"></i>
+                        Activate Protection Mode
+                    </button>
+                    <button id="emergencyBtn" class="danger-btn">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Emergency SOS
+                    </button>
+                    <button id="settingsBtn" class="secondary-btn">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </button>
+                </div>
+            </section>
+
+            <!-- Monitoring Screen -->
+            <section id="monitoringScreen" class="screen">
+                <div class="monitoring-dna">
+                    <div class="dna-ring ring-1"></div>
+                    <div class="dna-ring ring-2"></div>
+                    <div class="dna-ring ring-3"></div>
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h2>Monitoring Active</h2>
+                <p>AI Guardian is actively monitoring your safety.</p>
+                <div class="active-features">
+                    <div class="feature-badge" id="voiceBadge">
+                        <i class="fas fa-microphone"></i>
+                        Voice Detection
+                    </div>
+                    <div class="feature-badge" id="motionBadge">
+                        <i class="fas fa-wave-square"></i>
+                        Motion Sensor
+                    </div>
+                </div>
+                <button id="deactivateBtn" class="outline-btn">Deactivate Protection</button>
+            </section>
+
+            <!-- Emergency Screen -->
+            <section id="emergencyScreen" class="screen">
+                <div class="emergency-alert">
+                    <i class="fas fa-bell-exclamation"></i>
+                    <h1>EMERGENCY DETECTED</h1>
+                </div>
+                <div class="siren-light"></div>
+
+                <div class="emergency-status">
+                    <!-- SYNC STATUS AT THE TOP FOR VISIBILITY -->
+                    <div class="status-item" id="backendSyncStatus" style="background: rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 20px;">
+                        <i class="fas fa-cloud-upload-alt pulse-fade"></i>
+                        <span style="font-weight: bold;">Attempting Cloud Sync...</span>
+                    </div>
+
+                    <div class="status-item" id="recordingStatus">
+                        <i class="fas fa-video"></i>
+                        <span>Live Recording: <span id="recordingTimer">00:00</span></span>
+                    </div>
+                    
+                    <video id="recordPreview" autoplay muted playsinline style="width: 100%; border-radius: 12px; margin-top: 10px; display: none;"></video>
+                    
+                    <div class="status-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="locationStatus">Getting GPS Location...</span>
+                    </div>
+                    
+                    <div class="status-item">
+                        <i class="fas fa-volume-up"></i>
+                        <span style="color: #fbbf24; font-weight: bold;">SYSTEM VOLUME AT MAX</span>
+                    </div>
+                    
+                    <p class="alert-sent">Emergency alert is being processed by backend</p>
+                </div>
+
+                <div class="simulated-sms" id="smsPreview">
+                    <p class="sms-header">🚨 EMERGENCY ALERT (SIMULATION)</p>
+                    <p class="sms-content">
+                        User may be in danger.<br>
+                        Live Location: <a href="#" id="mapLink" target="_blank">Generating link...</a>
+                    </p>
+                </div>
+
+                <button id="cancelEmergencyBtn" class="cancel-btn">Cancel Emergency</button>
+            </section>
+
+            <!-- Settings Screen -->
+            <section id="settingsScreen" class="screen">
+                <div class="settings-header">
+                    <button id="backBtn" class="icon-btn"><i class="fas fa-arrow-left"></i></button>
+                    <h2>Settings</h2>
+                </div>
+
+                <div class="settings-group">
+                    <label>Emergency Contacts</label>
+                    <div class="input-row">
+                        <input type="tel" id="contactInput" placeholder="+1 234 567 890">
+                        <button class="add-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div id="contactList" class="badge-list">
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <label>Distress Keyword</label>
+                    <input type="text" id="keywordInput" placeholder="e.g. Help, Emergency">
+                    <small>System will trigger when it hears this word.</small>
+                </div>
+
+                <div class="settings-group">
+                    <div class="switch-row">
+                        <span>Voice Detection</span>
+                        <label class="switch">
+                            <input type="checkbox" id="voiceToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="switch-row">
+                        <span>Shake Detection</span>
+                        <label class="switch">
+                            <input type="checkbox" id="shakeToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <label>Hardware Test</label>
+                    <button id="testSirenBtn" class="secondary-btn small-btn">
+                        <i class="fas fa-volume-up"></i> Test Siren Sound
+                    </button>
+                    <small>Check if your speakers are working at 10x Boost.</small>
+                </div>
+
+                <div class="settings-group">
+                    <label style="color: #00e0b3; font-weight: bold;">Emergency Logs (Backend)</label>
+                    <div id="logsHistory" class="logs-container" style="min-height: 100px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); padding: 10px; border-radius: 12px; margin-top: 10px;">
+                        <div class="log-entry" style="color: #94a3b8; text-align: center; padding: 20px;">Fetching logs...</div>
+                    </div>
+                    <button id="refreshLogsBtn" class="outline-btn small-btn" style="width: 100%; border-color: #00e0b3; color: #00e0b3;">
+                        <i class="fas fa-sync-alt"></i> Force Refresh History
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Audio Elements -->
+        <audio id="sirenAudio" loop crossorigin="anonymous" src="https://www.soundjay.com/emergency/police-siren-2.mp3"></audio>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
